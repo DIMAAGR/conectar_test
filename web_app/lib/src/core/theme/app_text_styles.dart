@@ -40,7 +40,7 @@ abstract class AppTextStyles {
 
   static TextStyle button = GoogleFonts.roboto(
     fontSize: 14,
-    color: AppColors.grey2,
+    color: AppColors.darkGrey,
     fontWeight: FontWeight.w500,
     height: 16 / 14,
     letterSpacing: 1.25,

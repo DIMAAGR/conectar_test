@@ -7,6 +7,8 @@ import 'package:web_app/src/features/shared/presentation/widgets/conectar_logo.d
 import 'package:web_app/src/features/shared/presentation/widgets/conectar_primary_button.dart';
 import 'package:web_app/src/features/shared/presentation/widgets/conectar_text_form_field.dart';
 
+import '../../../../core/theme/app_colors.dart';
+
 class LoginView extends StatefulWidget {
   final LoginViewModel viewModel;
   const LoginView({super.key, required this.viewModel});
@@ -33,60 +35,58 @@ class _LoginViewState extends State<LoginView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.primary,
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 332),
+          constraints: const BoxConstraints(maxWidth: 500),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
               ConectarLogo(size: 80),
               const SizedBox(height: 64),
-              SizedBox(
-                width: 300,
+
+              Container(
+                padding: const EdgeInsets.all(32),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Bem-Vindo', style: AppTextStyles.h5),
-                    Text(
-                      'Insira suas credenciais abaixo para \nacessar a sua conta.',
-                      style: AppTextStyles.body1Bold,
+                    Obx(
+                      () => ConectarTextFormField(
+                        hintText: 'Email',
+                        controller: emailController,
+                        errorText: widget.viewModel.loginState.value is ErrorState
+                            ? 'Email ou senha inválidos'
+                            : null,
+                      ),
                     ),
+                    const SizedBox(height: 8),
+                    ConectarTextFormField(
+                      hintText: 'Senha',
+                      obscureText: true,
+                      controller: passwordController,
+                    ),
+                    const SizedBox(height: 32),
+                    Obx(() {
+                      final canLogin =
+                          widget.viewModel.email.value.isNotEmpty &&
+                          widget.viewModel.password.value.isNotEmpty;
+
+                      return SizedBox(
+                        width: 432,
+                        child: ConectarPrimaryButton(
+                          text: 'Entrar',
+                          isLoading: widget.viewModel.loginState.value is LoadingState,
+                          onPressed: canLogin ? widget.viewModel.doLogin : null,
+                        ),
+                      );
+                    }),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              Obx(
-                () => ConectarTextFormField(
-                  hintText: 'Email',
-                  controller: emailController,
-                  errorText: widget.viewModel.loginState.value is ErrorState
-                      ? 'Email ou senha inválidos'
-                      : null,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ConectarTextFormField(
-                hintText: 'Senha',
-                obscureText: true,
-                controller: passwordController,
-              ),
-              const SizedBox(height: 16),
-              Obx(() {
-                final canLogin =
-                    widget.viewModel.email.value.isNotEmpty &&
-                    widget.viewModel.password.value.isNotEmpty;
-
-                return SizedBox(
-                  width: 300,
-                  child: ConectarPrimaryButton(
-                    text: 'Entrar',
-                    isLoading: widget.viewModel.loginState.value is LoadingState,
-                    onPressed: canLogin ? widget.viewModel.doLogin : null,
-                  ),
-                );
-              }),
-              SizedBox(height: 104),
             ],
           ),
         ),
