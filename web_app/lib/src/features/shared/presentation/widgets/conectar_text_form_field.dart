@@ -122,9 +122,18 @@ class _ConectarTextFormFieldState extends State<ConectarTextFormField> {
                   decoration: BoxDecoration(
                     color: AppColors.primaryLight,
                     border: Border(
-                      bottom: BorderSide(color: AppColors.primary, width: 2),
-                      top: BorderSide(color: AppColors.primary, width: 2),
-                      right: BorderSide(color: AppColors.primary, width: 2),
+                      bottom: BorderSide(
+                        color: isFocused ? AppColors.primary : AppColors.lightGrey2,
+                        width: 2,
+                      ),
+                      top: BorderSide(
+                        color: isFocused ? AppColors.primary : AppColors.lightGrey2,
+                        width: 2,
+                      ),
+                      right: BorderSide(
+                        color: isFocused ? AppColors.primary : AppColors.lightGrey2,
+                        width: 2,
+                      ),
                     ),
                     borderRadius: BorderRadius.only(
                       topRight: Radius.circular(10),
